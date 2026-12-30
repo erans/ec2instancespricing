@@ -354,24 +354,12 @@ INSTANCES_ON_DEMAND_PREVIOUS_GENERATION_SLES_URL = "https://a0.awsstatic.com/pri
 INSTANCES_ON_DEMAND_PREVIOUS_GENERATION_WINDOWS_URL = "https://a0.awsstatic.com/pricing/1/ec2/previous-generation/mswin-od.min.js"
 INSTANCES_ON_DEMAND_PREVIOUS_GENERATION_WINSQL_URL = "https://a0.awsstatic.com/pricing/1/ec2/previous-generation/mswinSQL-od.min.js"
 INSTANCES_ON_DEMAND_PREVIOUS_GENERATION_WINSQLWEB_URL = "https://a0.awsstatic.com/pricing/1/ec2/previous-generation/mswinSQLWeb-od.min.js"
-INSTANCES_RESERVED_LIGHT_UTILIZATION_LINUX_URL = "http://aws-assets-pricing-prod.s3.amazonaws.com/pricing/ec2/linux-ri-light.js"
-INSTANCES_RESERVED_LIGHT_UTILIZATION_RHEL_URL = "http://aws-assets-pricing-prod.s3.amazonaws.com/pricing/ec2/rhel-ri-light.js"
-INSTANCES_RESERVED_LIGHT_UTILIZATION_SLES_URL = "http://aws-assets-pricing-prod.s3.amazonaws.com/pricing/ec2/sles-ri-light.js"
-INSTANCES_RESERVED_LIGHT_UTILIZATION_WINDOWS_URL = "http://aws-assets-pricing-prod.s3.amazonaws.com/pricing/ec2/mswin-ri-light.js"
-INSTANCES_RESERVED_LIGHT_UTILIZATION_WINSQL_URL = "http://aws-assets-pricing-prod.s3.amazonaws.com/pricing/ec2/mswinSQL-ri-light.js"
-INSTANCES_RESERVED_LIGHT_UTILIZATION_WINSQLWEB_URL = "http://aws-assets-pricing-prod.s3.amazonaws.com/pricing/ec2/mswinSQLWeb-ri-light.js"
-INSTANCES_RESERVED_MEDIUM_UTILIZATION_LINUX_URL = "http://aws-assets-pricing-prod.s3.amazonaws.com/pricing/ec2/linux-ri-medium.js"
-INSTANCES_RESERVED_MEDIUM_UTILIZATION_RHEL_URL = "http://aws-assets-pricing-prod.s3.amazonaws.com/pricing/ec2/rhel-ri-medium.js"
-INSTANCES_RESERVED_MEDIUM_UTILIZATION_SLES_URL = "http://aws-assets-pricing-prod.s3.amazonaws.com/pricing/ec2/sles-ri-medium.js"
-INSTANCES_RESERVED_MEDIUM_UTILIZATION_WINDOWS_URL = "http://aws-assets-pricing-prod.s3.amazonaws.com/pricing/ec2/mswin-ri-medium.js"
-INSTANCES_RESERVED_MEDIUM_UTILIZATION_WINSQL_URL = "http://aws-assets-pricing-prod.s3.amazonaws.com/pricing/ec2/mswinSQL-ri-medium.js"
-INSTANCES_RESERVED_MEDIUM_UTILIZATION_WINSQLWEB_URL = "http://aws-assets-pricing-prod.s3.amazonaws.com/pricing/ec2/mswinSQLWeb-ri-medium.js"
-INSTANCES_RESERVED_HEAVY_UTILIZATION_LINUX_URL = "http://aws-assets-pricing-prod.s3.amazonaws.com/pricing/ec2/linux-ri-heavy.js"
-INSTANCES_RESERVED_HEAVY_UTILIZATION_RHEL_URL = "http://aws-assets-pricing-prod.s3.amazonaws.com/pricing/ec2/rhel-ri-heavy.js"
-INSTANCES_RESERVED_HEAVY_UTILIZATION_SLES_URL = "http://aws-assets-pricing-prod.s3.amazonaws.com/pricing/ec2/sles-ri-heavy.js"
-INSTANCES_RESERVED_HEAVY_UTILIZATION_WINDOWS_URL = "http://aws-assets-pricing-prod.s3.amazonaws.com/pricing/ec2/mswin-ri-heavy.js"
-INSTANCES_RESERVED_HEAVY_UTILIZATION_WINSQL_URL = "http://aws-assets-pricing-prod.s3.amazonaws.com/pricing/ec2/mswinSQL-ri-heavy.js"
-INSTANCES_RESERVED_HEAVY_UTILIZATION_WINSQLWEB_URL = "http://aws-assets-pricing-prod.s3.amazonaws.com/pricing/ec2/mswinSQLWeb-ri-heavy.js"
+INSTANCES_RESERVED_LINUX_URL = "https://a0.awsstatic.com/pricing/1/ec2/ri-v2/linux-unix-shared.min.js"
+INSTANCES_RESERVED_RHEL_URL = "https://a0.awsstatic.com/pricing/1/ec2/ri-v2/red-hat-enterprise-linux-shared.min.js"
+INSTANCES_RESERVED_SLES_URL = "https://a0.awsstatic.com/pricing/1/ec2/ri-v2/suse-linux-shared.min.js"
+INSTANCES_RESERVED_WINDOWS_URL = "https://a0.awsstatic.com/pricing/1/ec2/ri-v2/windows-shared.min.js"
+INSTANCES_RESERVED_WINSQL_URL = "https://a0.awsstatic.com/pricing/1/ec2/ri-v2/windows-with-sql-server-standard-shared.min.js"
+INSTANCES_RESERVED_WINSQLWEB_URL = "https://a0.awsstatic.com/pricing/1/ec2/ri-v2/windows-with-sql-server-web-shared.min.js"
 INSTANCES_USED_BY_EMR_URL = "http://a0.awsstatic.com/pricing/1/emr/pricing-emr.min.js"
 
 INSTANCES_ELB_URL = "http://a0.awsstatic.com/pricing/1/ec2/pricing-elb.min.js"
@@ -392,46 +380,21 @@ INSTANCES_ONDEMAND_OS_TYPE_BY_URL = {
 }
 
 INSTANCES_RESERVED_OS_TYPE_BY_URL = {
-    INSTANCES_RESERVED_LIGHT_UTILIZATION_LINUX_URL: "linux",
-    INSTANCES_RESERVED_LIGHT_UTILIZATION_RHEL_URL: "rhel",
-    INSTANCES_RESERVED_LIGHT_UTILIZATION_SLES_URL: "sles",
-    INSTANCES_RESERVED_LIGHT_UTILIZATION_WINDOWS_URL:  "mswin",
-    INSTANCES_RESERVED_LIGHT_UTILIZATION_WINSQL_URL: "mswinSQL",
-    INSTANCES_RESERVED_LIGHT_UTILIZATION_WINSQLWEB_URL: "mswinSQLWeb",
-    INSTANCES_RESERVED_MEDIUM_UTILIZATION_LINUX_URL: "linux",
-    INSTANCES_RESERVED_MEDIUM_UTILIZATION_RHEL_URL: "rhel",
-    INSTANCES_RESERVED_MEDIUM_UTILIZATION_SLES_URL: "sles",
-    INSTANCES_RESERVED_MEDIUM_UTILIZATION_WINDOWS_URL:  "mswin",
-    INSTANCES_RESERVED_MEDIUM_UTILIZATION_WINSQL_URL: "mswinSQL",
-    INSTANCES_RESERVED_MEDIUM_UTILIZATION_WINSQLWEB_URL: "mswinSQLWeb",
-    INSTANCES_RESERVED_HEAVY_UTILIZATION_LINUX_URL: "linux",
-    INSTANCES_RESERVED_HEAVY_UTILIZATION_RHEL_URL: "rhel",
-    INSTANCES_RESERVED_HEAVY_UTILIZATION_SLES_URL: "sles",
-    INSTANCES_RESERVED_HEAVY_UTILIZATION_WINDOWS_URL:  "mswin",
-    INSTANCES_RESERVED_HEAVY_UTILIZATION_WINSQL_URL: "mswinSQL",
-    INSTANCES_RESERVED_HEAVY_UTILIZATION_WINSQLWEB_URL: "mswinSQLWeb",
+    INSTANCES_RESERVED_LINUX_URL: "linux",
+    INSTANCES_RESERVED_RHEL_URL: "rhel",
+    INSTANCES_RESERVED_SLES_URL: "sles",
+    INSTANCES_RESERVED_WINDOWS_URL: "mswin",
+    INSTANCES_RESERVED_WINSQL_URL: "mswinSQL",
+    INSTANCES_RESERVED_WINSQLWEB_URL: "mswinSQLWeb",
 }
 
-INSTANCES_RESERVED_UTILIZATION_TYPE_BY_URL = {
-    INSTANCES_RESERVED_LIGHT_UTILIZATION_LINUX_URL: "light",
-    INSTANCES_RESERVED_LIGHT_UTILIZATION_RHEL_URL: "light",
-    INSTANCES_RESERVED_LIGHT_UTILIZATION_SLES_URL: "light",
-    INSTANCES_RESERVED_LIGHT_UTILIZATION_WINDOWS_URL: "light",
-    INSTANCES_RESERVED_LIGHT_UTILIZATION_WINSQL_URL: "light",
-    INSTANCES_RESERVED_LIGHT_UTILIZATION_WINSQLWEB_URL: "light",
-    INSTANCES_RESERVED_MEDIUM_UTILIZATION_LINUX_URL: "medium",
-    INSTANCES_RESERVED_MEDIUM_UTILIZATION_RHEL_URL: "medium",
-    INSTANCES_RESERVED_MEDIUM_UTILIZATION_SLES_URL: "medium",
-    INSTANCES_RESERVED_MEDIUM_UTILIZATION_WINDOWS_URL: "medium",
-    INSTANCES_RESERVED_MEDIUM_UTILIZATION_WINSQL_URL: "medium",
-    INSTANCES_RESERVED_MEDIUM_UTILIZATION_WINSQLWEB_URL: "medium",
-    INSTANCES_RESERVED_HEAVY_UTILIZATION_LINUX_URL: "heavy",
-    INSTANCES_RESERVED_HEAVY_UTILIZATION_RHEL_URL: "heavy",
-    INSTANCES_RESERVED_HEAVY_UTILIZATION_SLES_URL: "heavy",
-    INSTANCES_RESERVED_HEAVY_UTILIZATION_WINDOWS_URL: "heavy",
-    INSTANCES_RESERVED_HEAVY_UTILIZATION_WINSQL_URL: "heavy",
-    INSTANCES_RESERVED_HEAVY_UTILIZATION_WINSQLWEB_URL: "heavy",
+RESERVED_PURCHASE_OPTION_TO_UTILIZATION = {
+    "noUpfront": "light",
+    "partialUpfront": "medium",
+    "allUpfront": "heavy",
 }
+
+RESERVED_UTILIZATION_ORDER = ["light", "medium", "heavy"]
 
 DEFAULT_CURRENCY = "USD"
 
@@ -532,10 +495,6 @@ def get_ec2_instances_prices(urls, type, filter_region=None, filter_instance_typ
     if type == "spot" and get_specific_region:
         filter_region = EC2_REGIONS_API_TO_JSON_NAME[filter_region]
 
-    # except for us-east-1, reserved instance JSON uses the real region names
-    if type == "reserved" and get_specific_region and filter_region == 'us-east-1':
-        filter_region = EC2_REGIONS_API_TO_JSON_NAME[filter_region]
-
     get_specific_instance_type = (filter_instance_type is not None)
     get_specific_os_type = (filter_os_type is not None)
     get_specific_instance_type_pattern = (filter_instance_type_pattern is not None)
@@ -559,7 +518,6 @@ def get_ec2_instances_prices(urls, type, filter_region=None, filter_instance_typ
         if type == "ondemand":
             os_type = INSTANCES_ONDEMAND_OS_TYPE_BY_URL[u]
         elif type == "reserved":
-            utilization_type = INSTANCES_RESERVED_UTILIZATION_TYPE_BY_URL[u]
             os_type = INSTANCES_RESERVED_OS_TYPE_BY_URL[u]
 
         if (type in os_type_by_url) and get_specific_os_type and os_type != filter_os_type:
@@ -699,6 +657,60 @@ def get_ec2_instances_prices(urls, type, filter_region=None, filter_instance_typ
                         },
                         "utilization": 'elb',
                     })
+                elif "terms" in it and type == "reserved":
+                    _type = it["type"]
+
+                    if _type.find("*") > -1:
+                        _type = _type.replace("*", "").strip()
+
+                    if get_specific_instance_type and _type != filter_instance_type:
+                        continue
+
+                    if get_specific_instance_type_pattern:
+                        type_pattern_re = re.compile(EC2_INSTANCE_TYPES_PATTERN[filter_instance_type_pattern])
+                        if type_pattern_re.match(_type) is None:
+                            continue
+
+                    reserved_prices = {}
+                    for term in it["terms"]:
+                        if term["term"] == "yrTerm1Standard":
+                            term_key = "1year"
+                        elif term["term"] == "yrTerm3Standard":
+                            term_key = "3year"
+                        else:
+                            continue
+
+                        for purchase_option in term["purchaseOptions"]:
+                            utilization = RESERVED_PURCHASE_OPTION_TO_UTILIZATION.get(purchase_option["purchaseOption"])
+                            if utilization is None:
+                                continue
+
+                            if utilization not in reserved_prices:
+                                reserved_prices[utilization] = {
+                                    "type": _type,
+                                    "os": os_type,
+                                    "utilization": utilization,
+                                    "prices": {
+                                        "1year": {"hourly": None, "upfront_perGB": None},
+                                        "3year": {"hourly": None, "upfront_perGB": None},
+                                    },
+                                }
+
+                            prices = reserved_prices[utilization]["prices"][term_key]
+                            for value_column in purchase_option["valueColumns"]:
+                                try:
+                                    price = float(value_column["prices"][currency]) if value_column["prices"][currency] else None
+                                except ValueError:
+                                    price = None
+
+                                if value_column["name"] == "upfront":
+                                    prices["upfront_perGB"] = price
+                                elif value_column["name"] == "effectiveHourly":
+                                    prices["hourly"] = price
+
+                    for utilization in RESERVED_UTILIZATION_ORDER:
+                        if utilization in reserved_prices:
+                            instance_types.append(reserved_prices[utilization])
 
             result_regions.append({
                 "region": JSON_NAME_TO_EC2_REGIONS_API[region_name],
@@ -720,24 +732,12 @@ def get_ec2_reserved_instances_prices(filter_region=None, filter_instance_type=N
     """ Get EC2 reserved instances prices. Results can be filtered by region """
 
     urls = [
-        INSTANCES_RESERVED_LIGHT_UTILIZATION_LINUX_URL,
-        INSTANCES_RESERVED_LIGHT_UTILIZATION_RHEL_URL,
-        INSTANCES_RESERVED_LIGHT_UTILIZATION_SLES_URL,
-        INSTANCES_RESERVED_LIGHT_UTILIZATION_WINDOWS_URL,
-        INSTANCES_RESERVED_LIGHT_UTILIZATION_WINSQL_URL,
-        INSTANCES_RESERVED_LIGHT_UTILIZATION_WINSQLWEB_URL,
-        INSTANCES_RESERVED_MEDIUM_UTILIZATION_LINUX_URL,
-        INSTANCES_RESERVED_MEDIUM_UTILIZATION_RHEL_URL,
-        INSTANCES_RESERVED_MEDIUM_UTILIZATION_SLES_URL,
-        INSTANCES_RESERVED_MEDIUM_UTILIZATION_WINDOWS_URL,
-        INSTANCES_RESERVED_MEDIUM_UTILIZATION_WINSQL_URL,
-        INSTANCES_RESERVED_MEDIUM_UTILIZATION_WINSQLWEB_URL,
-        INSTANCES_RESERVED_HEAVY_UTILIZATION_LINUX_URL,
-        INSTANCES_RESERVED_HEAVY_UTILIZATION_RHEL_URL,
-        INSTANCES_RESERVED_HEAVY_UTILIZATION_SLES_URL,
-        INSTANCES_RESERVED_HEAVY_UTILIZATION_WINDOWS_URL,
-        INSTANCES_RESERVED_HEAVY_UTILIZATION_WINSQL_URL,
-        INSTANCES_RESERVED_HEAVY_UTILIZATION_WINSQLWEB_URL,
+        INSTANCES_RESERVED_LINUX_URL,
+        INSTANCES_RESERVED_RHEL_URL,
+        INSTANCES_RESERVED_SLES_URL,
+        INSTANCES_RESERVED_WINDOWS_URL,
+        INSTANCES_RESERVED_WINSQL_URL,
+        INSTANCES_RESERVED_WINSQLWEB_URL,
     ]
 
     result = get_ec2_instances_prices(urls, "reserved", filter_region, filter_instance_type, filter_instance_type_pattern, filter_os_type, use_cache, cache_class)
