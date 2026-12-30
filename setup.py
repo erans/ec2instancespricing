@@ -28,4 +28,5 @@ setup(
         "Topic :: Utilities"
   ],
   install_requires=['prettytable'],
+  extras_require={'api': ['boto3']},
 )
