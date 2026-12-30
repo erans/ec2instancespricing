@@ -16,6 +16,10 @@ The original JSON files as published by Amazon don't contain the same values use
 the EC2 API. This library/cli maps the values in the JSON files to their corresponding values
 used throughout the EC2 API. Such values include region names, instance type, etc.
 
+Install from git:
+
+    pip install git+https://github.com/erans/ec2instancespricing.git
+
 Data can be filtered by region, instance_type, instance_type_pattern and os_type.
 
 Importing this file will allow you to use two functions:
