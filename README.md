@@ -42,17 +42,57 @@ Pricing sources
 By default the CLI uses the legacy public pricing files (no authentication required). This
 covers On-Demand (including previous-generation instances), Reserved, Spot, ELB and EMR.
 
-To fetch EC2 On-Demand and Reserved prices from the AWS Price List Query API instead,
-install the optional `api` extra (boto3) and use the `--source api` flag with standard AWS
-credentials configured (environment variables, `~/.aws/credentials`, or an IAM role):
+To fetch EC2 On-Demand and Reserved prices from the AWS Price List Query API instead, install
+the optional `api` extra (boto3) and use the `--source api` flag:
 
     pip install "ec2instancespricing[api]"
-    ec2instancespricing.py --type ondemand --filter-region us-east-1 --filter-os-type linux --source api
+    # or: pip install boto3
+
+The API source uses the standard AWS credential chain (there is no separate API key flag):
+
+* Environment variables: `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, and optionally
+  `AWS_SESSION_TOKEN`.
+* Shared credentials file: `~/.aws/credentials`, e.g.
+
+      [default]
+      aws_access_key_id = YOUR_ACCESS_KEY_ID
+      aws_secret_access_key = YOUR_SECRET_ACCESS_KEY
+
+  You can create this with `aws configure`. Use `AWS_PROFILE` to select a named profile.
+* An attached IAM role when running on EC2/ECS/EKS/Lambda.
+
+The IAM identity needs `pricing:GetProducts` permission (`Resource: "*"`). For example:
+
+    {
+      "Version": "2012-10-17",
+      "Statement": [{
+        "Effect": "Allow",
+        "Action": "pricing:GetProducts",
+        "Resource": "*"
+      }]
+    }
+
+The CLI example using the API source:
+
+    ec2instancespricing.py --type ondemand \
+      --filter-region us-east-1 --filter-os-type linux --filter-type t2.micro \
+      --source api --format line
 
 The API source includes previous-generation instances and SQL Enterprise pricing. Spot is not
 included in the AWS Price List API, so Spot, ELB and EMR always use the legacy public files.
 
-CLI examples:
+Python library example using the API source:
+
+    from ec2instancespricing import get_ec2_ondemand_instances_prices
+
+    prices = get_ec2_ondemand_instances_prices(
+        filter_region="us-east-1",
+        filter_instance_type="t2.micro",
+        filter_os_type="linux",
+        source="api",
+    )
+
+CLI examples (legacy default):
 
     ec2instancespricing.py --type ondemand --filter-region us-east-1 --filter-os-type linux --filter-type t1.micro
     ec2instancespricing.py --type reserved --filter-region us-east-1 --filter-os-type mswinSQLEnterprise --format json
