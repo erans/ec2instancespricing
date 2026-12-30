@@ -497,14 +497,9 @@ def _load_data(url, use_cache=False, cache_class=SimpleResultsCache):
     if isinstance(request, bytes):
         request = request.decode('utf8')
 
-    # strip initial comment (with newline)
-    modified_request = re.sub(re.compile(r'/\*.*\*/\n', re.DOTALL), '', request)
-    # strip from front of request
-    modified_request = re.sub(r'^callback\(', '', modified_request)
-    # strip from end of request
-    modified_request = re.sub(r'\);*$', '', modified_request)
-
-    modified_request = fixup_js_literal_with_comments(modified_request)
+    # strip non JSON data from response (comments, callback wrapper)
+    modified_request = fixup_js_literal_with_comments(request)
+    modified_request = modified_request[modified_request.index('{'):modified_request.rindex('}') + 1]
     obj = json.loads(modified_request)
 
     # demjson is horribly slow
