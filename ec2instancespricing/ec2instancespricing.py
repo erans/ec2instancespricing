@@ -348,6 +348,12 @@ INSTANCES_ON_DEMAND_SLES_URL = "http://a0.awsstatic.com/pricing/1/ec2/sles-od.mi
 INSTANCES_ON_DEMAND_WINDOWS_URL = "http://a0.awsstatic.com/pricing/1/ec2/mswin-od.min.js"
 INSTANCES_ON_DEMAND_WINSQL_URL = "http://a0.awsstatic.com/pricing/1/ec2/mswinSQL-od.min.js"
 INSTANCES_ON_DEMAND_WINSQLWEB_URL = "http://a0.awsstatic.com/pricing/1/ec2/mswinSQLWeb-od.min.js"
+INSTANCES_ON_DEMAND_PREVIOUS_GENERATION_LINUX_URL = "https://a0.awsstatic.com/pricing/1/ec2/previous-generation/linux-od.min.js"
+INSTANCES_ON_DEMAND_PREVIOUS_GENERATION_RHEL_URL = "https://a0.awsstatic.com/pricing/1/ec2/previous-generation/rhel-od.min.js"
+INSTANCES_ON_DEMAND_PREVIOUS_GENERATION_SLES_URL = "https://a0.awsstatic.com/pricing/1/ec2/previous-generation/sles-od.min.js"
+INSTANCES_ON_DEMAND_PREVIOUS_GENERATION_WINDOWS_URL = "https://a0.awsstatic.com/pricing/1/ec2/previous-generation/mswin-od.min.js"
+INSTANCES_ON_DEMAND_PREVIOUS_GENERATION_WINSQL_URL = "https://a0.awsstatic.com/pricing/1/ec2/previous-generation/mswinSQL-od.min.js"
+INSTANCES_ON_DEMAND_PREVIOUS_GENERATION_WINSQLWEB_URL = "https://a0.awsstatic.com/pricing/1/ec2/previous-generation/mswinSQLWeb-od.min.js"
 INSTANCES_RESERVED_LIGHT_UTILIZATION_LINUX_URL = "http://aws-assets-pricing-prod.s3.amazonaws.com/pricing/ec2/linux-ri-light.js"
 INSTANCES_RESERVED_LIGHT_UTILIZATION_RHEL_URL = "http://aws-assets-pricing-prod.s3.amazonaws.com/pricing/ec2/rhel-ri-light.js"
 INSTANCES_RESERVED_LIGHT_UTILIZATION_SLES_URL = "http://aws-assets-pricing-prod.s3.amazonaws.com/pricing/ec2/sles-ri-light.js"
@@ -377,6 +383,12 @@ INSTANCES_ONDEMAND_OS_TYPE_BY_URL = {
     INSTANCES_ON_DEMAND_WINDOWS_URL: "mswin",
     INSTANCES_ON_DEMAND_WINSQL_URL: "mswinSQL",
     INSTANCES_ON_DEMAND_WINSQLWEB_URL: "mswinSQLWeb",
+    INSTANCES_ON_DEMAND_PREVIOUS_GENERATION_LINUX_URL: "linux",
+    INSTANCES_ON_DEMAND_PREVIOUS_GENERATION_RHEL_URL: "rhel",
+    INSTANCES_ON_DEMAND_PREVIOUS_GENERATION_SLES_URL: "sles",
+    INSTANCES_ON_DEMAND_PREVIOUS_GENERATION_WINDOWS_URL: "mswin",
+    INSTANCES_ON_DEMAND_PREVIOUS_GENERATION_WINSQL_URL: "mswinSQL",
+    INSTANCES_ON_DEMAND_PREVIOUS_GENERATION_WINSQLWEB_URL: "mswinSQLWeb",
 }
 
 INSTANCES_RESERVED_OS_TYPE_BY_URL = {
@@ -498,6 +510,8 @@ def _load_data(url, use_cache=False, cache_class=SimpleResultsCache):
         request = request.decode('utf8')
 
     # strip non JSON data from response (comments, callback wrapper)
+    if request.lstrip().startswith('/*'):
+        request = request[request.index('*/') + 2:]
     modified_request = fixup_js_literal_with_comments(request)
     modified_request = modified_request[modified_request.index('{'):modified_request.rindex('}') + 1]
     obj = json.loads(modified_request)
@@ -740,7 +754,13 @@ def get_ec2_ondemand_instances_prices(filter_region=None, filter_instance_type=N
         INSTANCES_ON_DEMAND_SLES_URL,
         INSTANCES_ON_DEMAND_WINDOWS_URL,
         INSTANCES_ON_DEMAND_WINSQL_URL,
-        INSTANCES_ON_DEMAND_WINSQLWEB_URL
+        INSTANCES_ON_DEMAND_WINSQLWEB_URL,
+        INSTANCES_ON_DEMAND_PREVIOUS_GENERATION_LINUX_URL,
+        INSTANCES_ON_DEMAND_PREVIOUS_GENERATION_RHEL_URL,
+        INSTANCES_ON_DEMAND_PREVIOUS_GENERATION_SLES_URL,
+        INSTANCES_ON_DEMAND_PREVIOUS_GENERATION_WINDOWS_URL,
+        INSTANCES_ON_DEMAND_PREVIOUS_GENERATION_WINSQL_URL,
+        INSTANCES_ON_DEMAND_PREVIOUS_GENERATION_WINSQLWEB_URL
     ]
 
     result = get_ec2_instances_prices(urls, "ondemand", filter_region, filter_instance_type, filter_instance_type_pattern, filter_os_type, use_cache, cache_class)
