@@ -488,6 +488,188 @@ def _load_data(url, use_cache=False, cache_class=SimpleResultsCache):
     return obj
 
 
+PRICE_LIST_OS_TYPES = {
+    "linux": ("Linux", "NA"),
+    "rhel": ("RHEL", "NA"),
+    "sles": ("SUSE", "NA"),
+    "mswin": ("Windows", "NA"),
+    "mswinSQL": ("Windows", "SQL Std"),
+    "mswinSQLWeb": ("Windows", "SQL Web"),
+}
+PRICE_LIST_OS_TYPE_REVERSE = dict((v, k) for k, v in PRICE_LIST_OS_TYPES.items())
+PRICE_LIST_PURCHASE_OPTION_TO_UTILIZATION = {
+    "no upfront": "light",
+    "partial upfront": "medium",
+    "all upfront": "heavy",
+}
+PRICE_LIST_LEASE_LENGTH_TO_PRICE_KEY = {
+    "1yr": "1year",
+    "3yr": "3year",
+}
+PRICE_LIST_HOURS_PER_YEAR = 365 * 24
+
+
+def _price_list_price(value):
+    try:
+        return float(value) if value else None
+    except (TypeError, ValueError):
+        return None
+
+
+def _iter_price_list_products(filters):
+    try:
+        import boto3
+    except ImportError:
+        raise ImportError("boto3 is required for --source api. Install it with: pip install boto3")
+
+    client = boto3.client("pricing", region_name="us-east-1")
+    kwargs = {
+        "ServiceCode": "AmazonEC2",
+        "Filters": filters,
+        "MaxResults": 100,
+    }
+    while True:
+        response = client.get_products(**kwargs)
+        for product in response.get("PriceList", []):
+            yield product if isinstance(product, dict) else json.loads(product)
+        next_token = response.get("NextToken")
+        if not next_token:
+            return
+        kwargs["NextToken"] = next_token
+
+
+def _price_list_filters(filter_region, filter_instance_type, filter_os_type):
+    filters = [
+        {"Type": "TERM_MATCH", "Field": "productFamily", "Value": "Compute Instance"},
+        {"Type": "TERM_MATCH", "Field": "capacitystatus", "Value": "Used"},
+        {"Type": "TERM_MATCH", "Field": "tenancy", "Value": "Shared"},
+        {"Type": "TERM_MATCH", "Field": "licenseModel", "Value": "No License required"},
+    ]
+    if filter_region is not None:
+        filters.append({"Type": "TERM_MATCH", "Field": "regionCode", "Value": filter_region})
+    if filter_os_type is not None and filter_os_type in PRICE_LIST_OS_TYPES:
+        os_name, preinstalled_sw = PRICE_LIST_OS_TYPES[filter_os_type]
+        filters.append({"Type": "TERM_MATCH", "Field": "operatingSystem", "Value": os_name})
+        filters.append({"Type": "TERM_MATCH", "Field": "preInstalledSw", "Value": preinstalled_sw})
+    if filter_instance_type is not None:
+        filters.append({"Type": "TERM_MATCH", "Field": "instanceType", "Value": filter_instance_type})
+    return filters
+
+
+def _price_list_ondemand_price(terms, currency):
+    for term in terms.get("OnDemand", {}).values():
+        for dimension in term.get("priceDimensions", {}).values():
+            price = _price_list_price(dimension.get("pricePerUnit", {}).get(currency))
+            if price is not None:
+                return price
+    return None
+
+
+def _price_list_reserved_prices(terms, currency):
+    reserved = {}
+    for term in terms.get("Reserved", {}).values():
+        term_attributes = term.get("termAttributes", {})
+        if term_attributes.get("OfferingClass") != "standard":
+            continue
+        lease_key = PRICE_LIST_LEASE_LENGTH_TO_PRICE_KEY.get(term_attributes.get("LeaseContractLength"))
+        if lease_key is None:
+            continue
+        utilization = PRICE_LIST_PURCHASE_OPTION_TO_UTILIZATION.get(term_attributes.get("PurchaseOption", "").lower())
+        if utilization is None:
+            continue
+        if utilization not in reserved:
+            reserved[utilization] = {
+                "1year": {"hourly": None, "upfront_perGB": None},
+                "3year": {"hourly": None, "upfront_perGB": None},
+            }
+        upfront = 0.0
+        hourly = 0.0
+        for dimension in term.get("priceDimensions", {}).values():
+            price = _price_list_price(dimension.get("pricePerUnit", {}).get(currency))
+            if price is None:
+                continue
+            if dimension.get("unit") == "Quantity":
+                upfront = price
+            elif dimension.get("unit") == "Hrs":
+                hourly = price
+        years = 1 if lease_key == "1year" else 3
+        reserved[utilization][lease_key] = {
+            "hourly": round(hourly + upfront / float(years * PRICE_LIST_HOURS_PER_YEAR), 6),
+            "upfront_perGB": upfront,
+        }
+    return reserved
+
+
+def _get_ec2_prices_from_price_list(price_type, filter_region=None, filter_instance_type=None, filter_instance_type_pattern=None, filter_os_type=None):
+    currency = DEFAULT_CURRENCY
+    filters = _price_list_filters(filter_region, filter_instance_type, filter_os_type)
+    regions = {}
+    type_pattern_re = None
+    if filter_instance_type_pattern:
+        type_pattern_re = re.compile(EC2_INSTANCE_TYPES_PATTERN[filter_instance_type_pattern])
+
+    for product in _iter_price_list_products(filters):
+        attributes = product.get("product", {}).get("attributes", {})
+        region = attributes.get("regionCode")
+        if not region:
+            continue
+        if filter_region is not None and region != filter_region:
+            continue
+        os_type = PRICE_LIST_OS_TYPE_REVERSE.get((attributes.get("operatingSystem"), attributes.get("preInstalledSw")))
+        if os_type is None:
+            continue
+        if filter_os_type is not None and os_type != filter_os_type:
+            continue
+        instance_type = attributes.get("instanceType")
+        if not instance_type:
+            continue
+        if filter_instance_type is not None and instance_type != filter_instance_type:
+            continue
+        if type_pattern_re is not None and type_pattern_re.match(instance_type) is None:
+            continue
+
+        region_name = JSON_NAME_TO_EC2_REGIONS_API.get(region, region)
+        if region_name not in regions:
+            regions[region_name] = []
+
+        if price_type == "ondemand":
+            price = _price_list_ondemand_price(product.get("terms", {}), currency)
+            regions[region_name].append({
+                "type": instance_type,
+                "os": os_type,
+                "price": price,
+                "prices": {
+                    "ondemand": {
+                        "hourly": price,
+                        "upfront_perGB": none_as_string(0)
+                    }
+                },
+                "utilization": "ondemand"
+            })
+        elif price_type == "reserved":
+            reserved = _price_list_reserved_prices(product.get("terms", {}), currency)
+            for utilization in RESERVED_UTILIZATION_ORDER:
+                if utilization in reserved:
+                    regions[region_name].append({
+                        "type": instance_type,
+                        "os": os_type,
+                        "utilization": utilization,
+                        "prices": reserved[utilization]
+                    })
+
+    result_regions = [
+        {"region": region_name, "instanceTypes": regions[region_name]}
+        for region_name in sorted(regions.keys())
+    ]
+    return {
+        "config": {
+            "currency": currency,
+            "unit": "perhr"
+        },
+        "regions": result_regions
+    }
+
+
 def get_ec2_instances_prices(urls, type, filter_region=None, filter_instance_type=None, filter_instance_type_pattern=None, filter_os_type=None, use_cache=False, cache_class=SimpleResultsCache):
     get_specific_region = (filter_region is not None)
 
@@ -728,8 +910,11 @@ def get_emr_instances_prices(filter_region=None, filter_instance_type=None, filt
 
     return result
 
-def get_ec2_reserved_instances_prices(filter_region=None, filter_instance_type=None, filter_instance_type_pattern=None, filter_os_type=None, use_cache=False, cache_class=SimpleResultsCache):
+def get_ec2_reserved_instances_prices(filter_region=None, filter_instance_type=None, filter_instance_type_pattern=None, filter_os_type=None, use_cache=False, cache_class=SimpleResultsCache, source="legacy"):
     """ Get EC2 reserved instances prices. Results can be filtered by region """
+
+    if source == "api":
+        return _get_ec2_prices_from_price_list("reserved", filter_region, filter_instance_type, filter_instance_type_pattern, filter_os_type)
 
     urls = [
         INSTANCES_RESERVED_LINUX_URL,
@@ -745,8 +930,11 @@ def get_ec2_reserved_instances_prices(filter_region=None, filter_instance_type=N
     return result
 
 
-def get_ec2_ondemand_instances_prices(filter_region=None, filter_instance_type=None, filter_instance_type_pattern=None, filter_os_type=None, use_cache=False, cache_class=SimpleResultsCache):
+def get_ec2_ondemand_instances_prices(filter_region=None, filter_instance_type=None, filter_instance_type_pattern=None, filter_os_type=None, use_cache=False, cache_class=SimpleResultsCache, source="legacy"):
     """ Get EC2 on-demand instances prices. Results can be filtered by region """
+
+    if source == "api":
+        return _get_ec2_prices_from_price_list("ondemand", filter_region, filter_instance_type, filter_instance_type_pattern, filter_os_type)
 
     urls = [
         INSTANCES_ON_DEMAND_LINUX_URL,
@@ -805,6 +993,7 @@ def _get_args(args):
     parser.add_argument("--filter-os-type", "-fo", help="Filter results to a specific os type", choices=EC2_OS_TYPES, default="linux")
     parser.add_argument("--format", "-f", choices=OUTPUT_FORMATS, help="Output format", default="table")
     parser.add_argument("--statsd-prefix", "-sp", help="Pass the prefix of the metric you want to have (Only for statsd output format)", default="statsd.ec2instancespricing.hourly")
+    parser.add_argument("--source", "-s", help="Source for EC2 on-demand/reserved prices: legacy (no auth) or api (AWS Price List Query API, uses AWS credentials)", choices=["legacy", "api"], default="legacy")
 
     args = parser.parse_args(args=args)
     return args
@@ -819,14 +1008,16 @@ def _get_data(args):
         "regions": list()
     }
 
+    source = getattr(args, "source", "legacy")
+
     if args.type == "ondemand":
-        data = get_ec2_ondemand_instances_prices(args.filter_region, args.filter_type, args.filter_type_pattern, args.filter_os_type)
+        data = get_ec2_ondemand_instances_prices(args.filter_region, args.filter_type, args.filter_type_pattern, args.filter_os_type, source=source)
     elif args.type == "reserved":
-        data = get_ec2_reserved_instances_prices(args.filter_region, args.filter_type, args.filter_type_pattern, args.filter_os_type)
+        data = get_ec2_reserved_instances_prices(args.filter_region, args.filter_type, args.filter_type_pattern, args.filter_os_type, source=source)
     elif args.type == "spot":
         data = get_ec2_spot_instances_prices(args.filter_region, args.filter_type, args.filter_type_pattern, args.filter_os_type)
     elif args.type == "spotordemand":
-        data = merge_instances(data, get_ec2_ondemand_instances_prices(args.filter_region, args.filter_type, args.filter_type_pattern, args.filter_os_type))
+        data = merge_instances(data, get_ec2_ondemand_instances_prices(args.filter_region, args.filter_type, args.filter_type_pattern, args.filter_os_type, source=source))
         data = merge_instances(data, get_ec2_spot_instances_prices(args.filter_region, args.filter_type, args.filter_type_pattern, args.filter_os_type))
     elif args.type == "elb":
         data = get_elb_instances_prices(args.filter_region, args.filter_type, args.filter_type_pattern, args.filter_os_type)
@@ -835,8 +1026,8 @@ def _get_data(args):
         data = get_emr_instances_prices(args.filter_region, args.filter_type, args.filter_type_pattern, args.filter_os_type)
 
     elif args.type == "all":
-        data = merge_instances(data, get_ec2_ondemand_instances_prices(args.filter_region, args.filter_type, args.filter_type_pattern, args.filter_os_type))
-        data = merge_instances(data, get_ec2_reserved_instances_prices(args.filter_region, args.filter_type, args.filter_type_pattern, args.filter_os_type))
+        data = merge_instances(data, get_ec2_ondemand_instances_prices(args.filter_region, args.filter_type, args.filter_type_pattern, args.filter_os_type, source=source))
+        data = merge_instances(data, get_ec2_reserved_instances_prices(args.filter_region, args.filter_type, args.filter_type_pattern, args.filter_os_type, source=source))
         data = merge_instances(data, get_ec2_spot_instances_prices(args.filter_region, args.filter_type, args.filter_type_pattern, args.filter_os_type))
         data = merge_instances(data, get_elb_instances_prices(args.filter_region, args.filter_type, args.filter_type_pattern, args.filter_os_type))
         data = merge_instances(data, get_emr_instances_prices(args.filter_region, args.filter_type, args.filter_type_pattern, args.filter_os_type))

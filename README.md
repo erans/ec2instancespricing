@@ -31,6 +31,14 @@ Importing this file will allow you to use two functions:
 Running this file will activate its CLI interface in which you can get output to your console
 in a CSV, JSON, line and table formats (default is table).
 
+By default the CLI uses the legacy public pricing files (no authentication). To fetch EC2
+on-demand and reserved prices from the AWS Price List Query API instead, install boto3 and
+use the `--source api` flag with standard AWS credentials configured (environment variables,
+`~/.aws/credentials`, or an IAM role):
+
+    pip install boto3
+    ec2instancespricing.py --type ondemand --filter-region us-east-1 --filter-os-type linux --source api
+
 To run the command line interface, you need to install:
 
 * argparse     - if you are running Python < 2.7    
