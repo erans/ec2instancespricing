@@ -889,6 +889,7 @@ if __name__ == "__main__":
             from prettytable import PrettyTable
         except ImportError:
             print("ERROR: Please install 'prettytable' using pip:    pip install prettytable")
+            raise SystemExit(1)
 
     data, _ = _get_data(args)
 

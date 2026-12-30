@@ -27,5 +27,5 @@ setup(
         "Topic :: System :: Systems Administration",
         "Topic :: Utilities"
   ],
-  install_requires=[],
+  install_requires=['prettytable'],
 )
