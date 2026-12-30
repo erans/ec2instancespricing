@@ -276,6 +276,7 @@ EC2_OS_TYPES = [
     "sles",        # api platform name = ""
     "mswinSQL",    # api platform name = "windows"
     "mswinSQLWeb", # api platform name = "windows"
+    "mswinSQLEnterprise", # api platform name = "windows"
 ]
 
 JSON_NAME_TO_EC2_REGIONS_API = {
@@ -348,18 +349,28 @@ INSTANCES_ON_DEMAND_SLES_URL = "http://a0.awsstatic.com/pricing/1/ec2/sles-od.mi
 INSTANCES_ON_DEMAND_WINDOWS_URL = "http://a0.awsstatic.com/pricing/1/ec2/mswin-od.min.js"
 INSTANCES_ON_DEMAND_WINSQL_URL = "http://a0.awsstatic.com/pricing/1/ec2/mswinSQL-od.min.js"
 INSTANCES_ON_DEMAND_WINSQLWEB_URL = "http://a0.awsstatic.com/pricing/1/ec2/mswinSQLWeb-od.min.js"
+INSTANCES_ON_DEMAND_WINSQLENTERPRISE_URL = "https://a0.awsstatic.com/pricing/1/ec2/mswinSQLEnterprise-od.min.js"
 INSTANCES_ON_DEMAND_PREVIOUS_GENERATION_LINUX_URL = "https://a0.awsstatic.com/pricing/1/ec2/previous-generation/linux-od.min.js"
 INSTANCES_ON_DEMAND_PREVIOUS_GENERATION_RHEL_URL = "https://a0.awsstatic.com/pricing/1/ec2/previous-generation/rhel-od.min.js"
 INSTANCES_ON_DEMAND_PREVIOUS_GENERATION_SLES_URL = "https://a0.awsstatic.com/pricing/1/ec2/previous-generation/sles-od.min.js"
 INSTANCES_ON_DEMAND_PREVIOUS_GENERATION_WINDOWS_URL = "https://a0.awsstatic.com/pricing/1/ec2/previous-generation/mswin-od.min.js"
 INSTANCES_ON_DEMAND_PREVIOUS_GENERATION_WINSQL_URL = "https://a0.awsstatic.com/pricing/1/ec2/previous-generation/mswinSQL-od.min.js"
 INSTANCES_ON_DEMAND_PREVIOUS_GENERATION_WINSQLWEB_URL = "https://a0.awsstatic.com/pricing/1/ec2/previous-generation/mswinSQLWeb-od.min.js"
+INSTANCES_ON_DEMAND_PREVIOUS_GENERATION_WINSQLENTERPRISE_URL = "https://a0.awsstatic.com/pricing/1/ec2/previous-generation/mswinSQLEnterprise-od.min.js"
 INSTANCES_RESERVED_LINUX_URL = "https://a0.awsstatic.com/pricing/1/ec2/ri-v2/linux-unix-shared.min.js"
 INSTANCES_RESERVED_RHEL_URL = "https://a0.awsstatic.com/pricing/1/ec2/ri-v2/red-hat-enterprise-linux-shared.min.js"
 INSTANCES_RESERVED_SLES_URL = "https://a0.awsstatic.com/pricing/1/ec2/ri-v2/suse-linux-shared.min.js"
 INSTANCES_RESERVED_WINDOWS_URL = "https://a0.awsstatic.com/pricing/1/ec2/ri-v2/windows-shared.min.js"
 INSTANCES_RESERVED_WINSQL_URL = "https://a0.awsstatic.com/pricing/1/ec2/ri-v2/windows-with-sql-server-standard-shared.min.js"
 INSTANCES_RESERVED_WINSQLWEB_URL = "https://a0.awsstatic.com/pricing/1/ec2/ri-v2/windows-with-sql-server-web-shared.min.js"
+INSTANCES_RESERVED_WINSQLENTERPRISE_URL = "https://a0.awsstatic.com/pricing/1/ec2/ri-v2/windows-with-sql-server-enterprise-shared.min.js"
+INSTANCES_RESERVED_PREVIOUS_GENERATION_LINUX_URL = "https://a0.awsstatic.com/pricing/1/ec2/previous-generation/ri-v2/linux-unix-shared.min.js"
+INSTANCES_RESERVED_PREVIOUS_GENERATION_RHEL_URL = "https://a0.awsstatic.com/pricing/1/ec2/previous-generation/ri-v2/red-hat-enterprise-linux-shared.min.js"
+INSTANCES_RESERVED_PREVIOUS_GENERATION_SLES_URL = "https://a0.awsstatic.com/pricing/1/ec2/previous-generation/ri-v2/suse-linux-shared.min.js"
+INSTANCES_RESERVED_PREVIOUS_GENERATION_WINDOWS_URL = "https://a0.awsstatic.com/pricing/1/ec2/previous-generation/ri-v2/windows-shared.min.js"
+INSTANCES_RESERVED_PREVIOUS_GENERATION_WINSQL_URL = "https://a0.awsstatic.com/pricing/1/ec2/previous-generation/ri-v2/windows-with-sql-server-standard-shared.min.js"
+INSTANCES_RESERVED_PREVIOUS_GENERATION_WINSQLWEB_URL = "https://a0.awsstatic.com/pricing/1/ec2/previous-generation/ri-v2/windows-with-sql-server-web-shared.min.js"
+INSTANCES_RESERVED_PREVIOUS_GENERATION_WINSQLENTERPRISE_URL = "https://a0.awsstatic.com/pricing/1/ec2/previous-generation/ri-v2/windows-with-sql-server-enterprise-shared.min.js"
 INSTANCES_USED_BY_EMR_URL = "http://a0.awsstatic.com/pricing/1/emr/pricing-emr.min.js"
 
 INSTANCES_ELB_URL = "http://a0.awsstatic.com/pricing/1/ec2/pricing-elb.min.js"
@@ -371,12 +382,14 @@ INSTANCES_ONDEMAND_OS_TYPE_BY_URL = {
     INSTANCES_ON_DEMAND_WINDOWS_URL: "mswin",
     INSTANCES_ON_DEMAND_WINSQL_URL: "mswinSQL",
     INSTANCES_ON_DEMAND_WINSQLWEB_URL: "mswinSQLWeb",
+    INSTANCES_ON_DEMAND_WINSQLENTERPRISE_URL: "mswinSQLEnterprise",
     INSTANCES_ON_DEMAND_PREVIOUS_GENERATION_LINUX_URL: "linux",
     INSTANCES_ON_DEMAND_PREVIOUS_GENERATION_RHEL_URL: "rhel",
     INSTANCES_ON_DEMAND_PREVIOUS_GENERATION_SLES_URL: "sles",
     INSTANCES_ON_DEMAND_PREVIOUS_GENERATION_WINDOWS_URL: "mswin",
     INSTANCES_ON_DEMAND_PREVIOUS_GENERATION_WINSQL_URL: "mswinSQL",
     INSTANCES_ON_DEMAND_PREVIOUS_GENERATION_WINSQLWEB_URL: "mswinSQLWeb",
+    INSTANCES_ON_DEMAND_PREVIOUS_GENERATION_WINSQLENTERPRISE_URL: "mswinSQLEnterprise",
 }
 
 INSTANCES_RESERVED_OS_TYPE_BY_URL = {
@@ -386,6 +399,14 @@ INSTANCES_RESERVED_OS_TYPE_BY_URL = {
     INSTANCES_RESERVED_WINDOWS_URL: "mswin",
     INSTANCES_RESERVED_WINSQL_URL: "mswinSQL",
     INSTANCES_RESERVED_WINSQLWEB_URL: "mswinSQLWeb",
+    INSTANCES_RESERVED_WINSQLENTERPRISE_URL: "mswinSQLEnterprise",
+    INSTANCES_RESERVED_PREVIOUS_GENERATION_LINUX_URL: "linux",
+    INSTANCES_RESERVED_PREVIOUS_GENERATION_RHEL_URL: "rhel",
+    INSTANCES_RESERVED_PREVIOUS_GENERATION_SLES_URL: "sles",
+    INSTANCES_RESERVED_PREVIOUS_GENERATION_WINDOWS_URL: "mswin",
+    INSTANCES_RESERVED_PREVIOUS_GENERATION_WINSQL_URL: "mswinSQL",
+    INSTANCES_RESERVED_PREVIOUS_GENERATION_WINSQLWEB_URL: "mswinSQLWeb",
+    INSTANCES_RESERVED_PREVIOUS_GENERATION_WINSQLENTERPRISE_URL: "mswinSQLEnterprise",
 }
 
 RESERVED_PURCHASE_OPTION_TO_UTILIZATION = {
@@ -495,6 +516,7 @@ PRICE_LIST_OS_TYPES = {
     "mswin": ("Windows", "NA"),
     "mswinSQL": ("Windows", "SQL Std"),
     "mswinSQLWeb": ("Windows", "SQL Web"),
+    "mswinSQLEnterprise": ("Windows", "SQL Ent"),
 }
 PRICE_LIST_OS_TYPE_REVERSE = dict((v, k) for k, v in PRICE_LIST_OS_TYPES.items())
 PRICE_LIST_PURCHASE_OPTION_TO_UTILIZATION = {
@@ -923,6 +945,14 @@ def get_ec2_reserved_instances_prices(filter_region=None, filter_instance_type=N
         INSTANCES_RESERVED_WINDOWS_URL,
         INSTANCES_RESERVED_WINSQL_URL,
         INSTANCES_RESERVED_WINSQLWEB_URL,
+        INSTANCES_RESERVED_WINSQLENTERPRISE_URL,
+        INSTANCES_RESERVED_PREVIOUS_GENERATION_LINUX_URL,
+        INSTANCES_RESERVED_PREVIOUS_GENERATION_RHEL_URL,
+        INSTANCES_RESERVED_PREVIOUS_GENERATION_SLES_URL,
+        INSTANCES_RESERVED_PREVIOUS_GENERATION_WINDOWS_URL,
+        INSTANCES_RESERVED_PREVIOUS_GENERATION_WINSQL_URL,
+        INSTANCES_RESERVED_PREVIOUS_GENERATION_WINSQLWEB_URL,
+        INSTANCES_RESERVED_PREVIOUS_GENERATION_WINSQLENTERPRISE_URL,
     ]
 
     result = get_ec2_instances_prices(urls, "reserved", filter_region, filter_instance_type, filter_instance_type_pattern, filter_os_type, use_cache, cache_class)
@@ -943,12 +973,14 @@ def get_ec2_ondemand_instances_prices(filter_region=None, filter_instance_type=N
         INSTANCES_ON_DEMAND_WINDOWS_URL,
         INSTANCES_ON_DEMAND_WINSQL_URL,
         INSTANCES_ON_DEMAND_WINSQLWEB_URL,
+        INSTANCES_ON_DEMAND_WINSQLENTERPRISE_URL,
         INSTANCES_ON_DEMAND_PREVIOUS_GENERATION_LINUX_URL,
         INSTANCES_ON_DEMAND_PREVIOUS_GENERATION_RHEL_URL,
         INSTANCES_ON_DEMAND_PREVIOUS_GENERATION_SLES_URL,
         INSTANCES_ON_DEMAND_PREVIOUS_GENERATION_WINDOWS_URL,
         INSTANCES_ON_DEMAND_PREVIOUS_GENERATION_WINSQL_URL,
-        INSTANCES_ON_DEMAND_PREVIOUS_GENERATION_WINSQLWEB_URL
+        INSTANCES_ON_DEMAND_PREVIOUS_GENERATION_WINSQLWEB_URL,
+        INSTANCES_ON_DEMAND_PREVIOUS_GENERATION_WINSQLENTERPRISE_URL
     ]
 
     result = get_ec2_instances_prices(urls, "ondemand", filter_region, filter_instance_type, filter_instance_type_pattern, filter_os_type, use_cache, cache_class)
